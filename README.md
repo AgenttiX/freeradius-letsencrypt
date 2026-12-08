@@ -73,6 +73,8 @@ However, some helpful information can be found at
 
 
 ## Client settings for EAP-TLS (client certificates)
+WPA3 Enterprise 192-bit mode requires that both client and server certificates use RSA 3072 bits or greater,
+or ECDSA P-384, for their entire trust chain, including the CA certificate.
 
 ### Android
 Not tested yet, as distributing certificates from Active Directory to non-Windows clients is a pain.
