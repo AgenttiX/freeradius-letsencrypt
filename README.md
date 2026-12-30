@@ -31,7 +31,7 @@ So far I haven't been able to get Windows to properly accept the Let's Encrypt r
 which is required by this configuration.
 
 The group policy folder for Wi-Fi networks is
-`Computer Configuration -> Policies -> Windows Settings -> Security Settings -> Wireless Network (IEEE 802.11) Policies`.
+`Computer Configuration → Policies → Windows Settings → Security Settings → Wireless Network (IEEE 802.11) Policies`.
 Right-click it and select `Create A New Wireless Network Policy for Windows Vista and Later Releases`.
 Name the policy as you like, e.g. with your company name, and add profiles for each Wi-Fi network.
 Note that edits to the Wi-Fi networks may not be propagated to clients unless you first delete the profile
@@ -71,7 +71,7 @@ Further details are available in the comments of `/etc/freeradius/3.0/mods-avail
 These settings are painful to debug, as any error in the configuration can result in the message
 "Can't connect to this network".
 However, some helpful information can be found at
-`Event Viewer -> Applications and Services Logs -> Microsoft -> Windows -> WLAN-AutoConfig -> Operational`.
+`Event Viewer → Applications and Services Logs → Microsoft → Windows → WLAN-AutoConfig → Operational`.
 
 
 ## Client settings for EAP-TLS (client certificates)
@@ -122,33 +122,33 @@ Set up a NPS/RADIUS certificate template using these
 If you can, use Samba Certificate Auto Enrollment to obtain the server certificate from the CA to the RADIUS server.
 If not, the certificate has to be deployed manually.
 This requires the following exceptions to the Microsoft instructions.
-- Subject Name -> Supply in the request
+- Subject Name → Supply in the request
   - With this you can request the certificate on a domain member and then transfer it to the RADIUS server.
-- Request Handling -> Allow private key to be exported
+- Request Handling → Allow private key to be exported
   - This is necessary to export the private key from the CA to the RADIUS server.
 
 When you have set up the certificate template,
 request a certificate for the RADIUS server.
 If you can't request it directly on the machine that runs the RADIUS server:
-- Go to *Certificates (Local Computer) -> Personal -> Certificates*
-- *Right-click -> All Tasks -> Request New Certificate...*
+- Go to *Certificates (Local Computer) → Personal → Certificates*
+- *Right-click → All Tasks → Request New Certificate...*
 - You have to accept the pending request on the CA at
-  *Certification Authority (Local) -> Pending Requests*
+  *Certification Authority (Local) → Pending Requests*
 - When requesting the certificate, go to the Subject tab and add these properties of the RADIUS server
-  - FQDN (e.g. your-server.your-domain.com) as *Subject name -> Common name*
+  - FQDN (e.g. your-server.your-domain.com) as *Subject name → Common name*
   - To use the certificate for FreeRADIUS, you must leave the *Alternative names* field empty,
     or Windows clients may give the error 0x800B0114 (CERT_E_INVALID_NAME).
   - If you're going to use the certificate with e.g. StrongSwan instead, you must fill the *Alternative names* field:
-    FQDN, all other DNS names (e.g. your-server) as *Alternative names -> DNS*
-    and IP addresses as *Alternative names -> IP address*.
+    FQDN, all other DNS names (e.g. your-server) as *Alternative names → DNS*
+    and IP addresses as *Alternative names → IP address*.
     Leaving some of these out may result in issues that are difficult to debug.
-- Accept the certificate request at *Certification Authority (Local) -> your CA -> Pending Requests*
-  with *right-click -> All Tasks -> Issue*.
+- Accept the certificate request at *Certification Authority (Local) → your CA → Pending Requests*
+  with *right-click → All Tasks → Issue*.
 - Once you have accepted the request, you can find the private key at
-  *Certificates (Local Computer) -> Certificate Enrollment Requests -> Certificates*.
+  *Certificates (Local Computer) → Certificate Enrollment Requests → Certificates*.
   If this certificate is not signed by the correct CA, you can find the signed public certificate at
-  *Certification Authority (Local) -> your CA -> Issued Certificates*.
-- Export the certificate(s) with *right-click -> All tasks -> Export...*
+  *Certification Authority (Local) → your CA → Issued Certificates*.
+- Export the certificate(s) with *right-click → All tasks → Export...*
   - When exporting the certificate that has the private key,
     select to export the private key as well.
   - For the certificate that has only the signed public key, select Base-64 encoded X.509 (.CER)
