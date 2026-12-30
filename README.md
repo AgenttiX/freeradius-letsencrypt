@@ -46,8 +46,10 @@ In the group policy, set these settings:
   - Encryption: Try first with AES-CCMP if you can't explicily enable AES-GCMP in the settings of your Wi-Fi network.
     AES-GCMP is faster than AES-CCMP but not supported by e.g. UniFi.
 - For WPA3
-  - Authentication: WPA3-Enterprise 192 Bits
-  - Encryption: AES-GCMP-256
+  - Authentication: WPA3-Enterprise
+    - If available
+    - Don't use WPA3-Enterprise 192 Bits for PEAP-MSCHAPv2, as it allows only EAP-TLS.
+  - Encryption: AES-CCMP, or AES-GCMP-256 if your Wi-Fi network supports it
 - Authentication method: `Microsoft: Protected EAP (PEAP)`
 - Properties
   - Verify the server's identity by validating the certificate: yes
@@ -94,6 +96,9 @@ I recommend storing the client certificate on a TPM and enabling TPM key attesta
 - [Using certificates in Remote Desktop Services](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn781533(v=ws.11))
 
 Set the group policy settings as for the EAP-MSCHAPv2 authentication, but with these different settings for authentication:
+- For WPA3 192-bit mode
+  - Authentication: WPA3-Enterprise 192 Bits
+  - Encryption: AES-GCMP-256
 - Authentication method: `Microsoft: Smart Card or other certificate`
 - Authentication mode: `User or Computer authentication`
   (Or only one of these, depending on whether you are distributing user and/or computer certificates to clients.)
