@@ -81,6 +81,10 @@ or ECDSA P-384, for their entire trust chain, including the CA certificate.
 ### Android
 Not tested yet, as distributing certificates from Active Directory to non-Windows clients is a pain.
 
+### iOS
+Wi-Fi profiles on iOS 27 have `TLSMaximumVersion = 1.2` by default,
+so you need to set `TLSMaximumVersion = 1.3` manually.
+
 ### Kubuntu / KDE
 Not tested yet, as distributing certificates from Active Directory to non-Windows clients is a pain.
 Theoretically it should be possible with

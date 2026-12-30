@@ -27,10 +27,14 @@ eap {
         # This setting applies to TLS 1.2 only. TLS 1.3 suites are not affected by it,
         # and the TLS 1.3 suites in OpenSSL are all AEAD already.
         # cipher_list = "HIGH"
-        cipher_list = "ECDHE+AESGCM:ECDHE+CHACHA20:!aNULL:!eNULL:!MD5:!3DES:!RC4"
+        # SECLEVEL=3 requires at least 128-bit security also from the certificates, and applies to TLS 1.3 as well.
+        # The server, client and CA certificates (including the root) must have RSA >= 3072 or ECDSA >= 256 bits.
+        # Too weak certificates may cause errors only when clients connect, and not when FreeRADIUS starts.
+        cipher_list = "ECDHE+AESGCM:ECDHE+CHACHA20:!aNULL:!eNULL:!MD5:!3DES:!RC4:@SECLEVEL=3"
         # Windows 11 uses TLS 1.3 by default.
         # https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/windows-11-changes
-        tls_min_version = "1.3"
+        tls_max_version = "1.3"
+        tls_min_version = "1.2"
         # When this is empty, OpenSSL will choose the "best" curve for the situation.
         # However, this is often not ideal.
         # https://github.com/openssl/openssl/issues/9748
@@ -43,7 +47,7 @@ eap {
         # a colon-separated group list), and TLS 1.3 to be negotiated.
         # Older FreeRADIUS versions treat this value as a single curve name and will fail
         # to start with it. Do not enable it until "radiusd -XC" accepts it:
-        ecdh_curve = "X25519MLKEM768:secp384r1"
+        ecdh_curve = "SecP384r1MLKEM1024:X25519MLKEM768:secp384r1"
 
         # ocsp {
         #     enable = yes
@@ -68,15 +72,24 @@ eap {
         # -----
         # Security hardening
         # -----
-        # See the comments in the config above
-        cipher_list = "ECDHE+AESGCM:ECDHE+CHACHA20:!aNULL:!eNULL:!MD5:!3DES:!RC4"
+        # See the comments in the config above.
+        cipher_list = "ECDHE+AESGCM:ECDHE+CHACHA20:!aNULL:!eNULL:!MD5:!3DES:!RC4:@SECLEVEL=3"
+        tls_max_version = "1.3"
         tls_min_version = "1.3"
-        ecdh_curve = "X25519MLKEM768:secp384r1"
+        ecdh_curve = "SecP384r1MLKEM1024:X25519MLKEM768:secp384r1"
         # https://wiki.alpinelinux.org/wiki/FreeRadius_EAP-TLS_configuration#Certificate_Revocation_List
         # check_crl = yes
+        reject_unknown_intermediate_ca = yes
     }
     tls {
         tls = tls-domain
+        # Run additional checks on the client certificate before accepting it,
+        # e.g. that it matches the User-Name, or that the user or computer is in an AD group.
+        # The default check-eap-tls site accepts every valid certificate,
+        # so first add your own checks in /etc/freeradius/3.0/sites-available/check-eap-tls
+        # and then enable it with
+        # "ln -s ../sites-available/check-eap-tls /etc/freeradius/3.0/sites-enabled/".
+        # virtual_server = check-eap-tls
     }
     # To disable EAP-PEAP, comment out this section
     peap {

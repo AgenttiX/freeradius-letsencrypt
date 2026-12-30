@@ -1,9 +1,16 @@
+# MSCHAPv2 is not supported for WPA3-Enterprise 192-bit.
+
 mschap {
     use_mppe = yes
     require_encryption = yes
     require_strong = yes
 
     ntlm_auth = "/usr/bin/ntlm_auth --request-nt-key --allow-mschapv2 --username=%{%{mschap:User-Name}:-None} --challenge=%{%{mschap:Challenge}:-00} --nt-response=%{%{mschap:NT-Response}:-00} --domain=%{mschap:NT-Domain}"
+    # To allow only the members of a specific AD group, add this in the line above:
+    # --require-membership-of=S-1-5-21-XXXXXXXXXX-XXXXXXXXXX-XXXXXXXXXX-XXXX
+    # Get the SID of the group with: wbinfo --name-to-sid "YOUR_DOMAIN\Your Group"
+    # Using the SID instead of the name avoids problems with backslashes, spaces and renamed groups.
+
     # This does not work with Windows clients when the "Automatically use my Windows logon name and password (and domain if any)" setting is enabled.
     # https://freeradius-users.freeradius.narkive.com/nJ3zj8qB/with-ntdomain-hack#post4
     # --username=%{%{Stripped-User-Name}:-%{%{User-Name}:-None}}

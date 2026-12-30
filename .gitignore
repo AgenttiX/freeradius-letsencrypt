@@ -1,4 +1,7 @@
-.idea
+.idea/
+.venv/
+cli.ini
 clients.conf
 settings.env
 sites-available
+venv/
